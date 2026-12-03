@@ -10,7 +10,17 @@
   </head>
   <body>
     <main aria-label="Mensagens">
-      <div id="message-track" class="message-track"></div>
+      <div class="message-stage" aria-live="off" aria-atomic="true">
+        <p id="message" class="message"></p>
+      </div>
+      <div class="player" hidden>
+        <nav class="controls" aria-label="Controles das mensagens">
+          <button type="button" id="previous">Anterior</button>
+          <button type="button" id="autoplay">Pausar</button>
+          <button type="button" id="next">Próxima</button>
+        </nav>
+        <p id="position" class="position" aria-live="off"></p>
+      </div>
     </main>
   </body>
 </html>
