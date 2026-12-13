@@ -1,0 +1,32 @@
+name: Verify player
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Check strict TypeScript and the served script
+        run: |
+          corepack pnpm@10.33.2 --package=typescript@5.9.3 dlx tsc
+          node --check app.js
+          git diff --exit-code -- app.js
+      - name: Verify synthetic playback in Chromium
+        run: |
+          python3 -m venv "${RUNNER_TEMP}/player-venv"
+          source "${RUNNER_TEMP}/player-venv/bin/activate"
+          pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+          python3 tests/player_browser.py
